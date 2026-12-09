@@ -29,11 +29,13 @@ import com.newbee.erweima_lib.zxing.util.ZXingUtils;
 import com.nrmyw.ble_event_lib.statu.BleStatu;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventObserver;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventSubscriptionSubject;
+import com.nrmyw.hud_data_lib.type.HudCmdType;
 import com.nrmyw.hud_manager.R;
 import com.nrmyw.hud_manager.activity.t800.T800BleDataTestActivity;
 
 import com.nrmyw.hud_manager_lib.HudManager;
 import com.nrmyw.hud_manager_lib.type.HudDevice;
+import com.nrmyw.hud_manager_lib.util.HudBrightnessUtil;
 
 public class MainActivity extends BaseCompatActivity {
     private BleStatuEventObserver bleStatuEventObserver=new BleStatuEventObserver() {
@@ -81,7 +83,7 @@ public class MainActivity extends BaseCompatActivity {
     private LinearLayout bg1,bg2;
     private TextView bleNameTV,bleConnectTV,bleStatuTV;
 //    ,disconnectedBT
-    private Button initBT,searchBT,bleSetBT,sendTestBT,startGaoDeBT,toFactoryBT;
+    private Button initBT,searchBT,bleSetBT,sendTestBT,startGaoDeBT,toFactoryBT,nit50_1BT,nit50_2BT,nit180_1BT,nit180_2BT;
     private View.OnClickListener onClickListener=new View.OnClickListener() {
         @Override
         public void onClick(View v) {
@@ -104,7 +106,27 @@ public class MainActivity extends BaseCompatActivity {
                     break;
                 case R.id.bt_to_factory_test:
                     toActivity(HudFactoryTestActivity.class);
+
                     break;
+                case R.id.bt_v_nit50_1:
+                    HudManager.getInstance().getHudEvent().sendBrightnessHand(10);
+
+
+                    HudBrightnessUtil.setMinimumIsElectricity();
+                    break;
+                case R.id.bt_v_nit50_2:
+                    HudManager.getInstance().getHudEvent().sendBrightnessHand(10);
+                    HudBrightnessUtil.setMinimumIsSoftware();
+                    break;
+                case R.id.bt_v_nit180_1:
+                    HudManager.getInstance().getHudEvent().sendBrightnessHand(10);
+                    HudBrightnessUtil.setNowIsElectricity();
+                    break;
+                case R.id.bt_v_nit180_2:
+                    HudManager.getInstance().getHudEvent().sendBrightnessHand(10);
+                    HudBrightnessUtil.setNowIsSoftware();
+                    break;
+
             }
         }
     };
@@ -130,12 +152,24 @@ public class MainActivity extends BaseCompatActivity {
         sendTestBT=findViewById(R.id.bt_send_test);
         startGaoDeBT=findViewById(R.id.bt_to_gaode_t);
         toFactoryBT=findViewById(R.id.bt_to_factory_test);
+        nit50_1BT=findViewById(R.id.bt_v_nit50_1);
+        nit50_2BT=findViewById(R.id.bt_v_nit50_2);
+        nit180_1BT=findViewById(R.id.bt_v_nit180_1);
+        nit180_2BT=findViewById(R.id.bt_v_nit180_2);
+
+
         initBT.setOnClickListener(onClickListener);
         searchBT.setOnClickListener(onClickListener);
         bleSetBT.setOnClickListener(onClickListener);
         sendTestBT.setOnClickListener(onClickListener);
         startGaoDeBT.setOnClickListener(onClickListener);
         toFactoryBT.setOnClickListener(onClickListener);
+        nit50_1BT.setOnClickListener(onClickListener);
+        nit50_2BT.setOnClickListener(onClickListener);
+        nit180_1BT.setOnClickListener(onClickListener);
+        nit180_2BT.setOnClickListener(onClickListener);
+
+
     }
 
 

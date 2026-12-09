@@ -28,9 +28,9 @@ public class HudBrightnessUtil {
                     @Override
                     public void run() {
                         try {
-                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(0,55);
+                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(0,62);
                             new Thread().sleep(555);
-                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(1,10);
+                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(1,22);
                         }catch (Exception e){
 
                         }
@@ -45,9 +45,9 @@ public class HudBrightnessUtil {
                     @Override
                     public void run() {
                         try {
-                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(0,30);
+                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(0,20);
                             new Thread().sleep(555);
-                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(1,55);
+                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(1,80);
                         }catch (Exception e){
 
                         }
@@ -62,7 +62,7 @@ public class HudBrightnessUtil {
                     @Override
                     public void run() {
                         try {
-                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(0,55);
+                            HudManager.getInstance().getHudEvent().setLuminanceTestMode(0,62);
                             new Thread().sleep(555);
                             HudManager.getInstance().getHudEvent().setLuminanceTestMode(1,30);
                         }catch (Exception e){

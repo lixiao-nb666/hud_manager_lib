@@ -100,4 +100,52 @@
         android:text="@string/test_enter_factory_test_mold"/>
 
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal">
+
+
+
+
+        <Button
+            android:id="@+id/bt_v_nit50_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="T800 L1 (1)" />
+
+
+        <Button
+            android:id="@+id/bt_v_nit50_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="T800 L1 (2)" />
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal">
+
+
+
+
+        <Button
+            android:id="@+id/bt_v_nit180_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="T850 L1 (1)" />
+
+
+        <Button
+            android:id="@+id/bt_v_nit180_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="T800 L1 (2)" />
+    </LinearLayout>
+
+
 </LinearLayout>

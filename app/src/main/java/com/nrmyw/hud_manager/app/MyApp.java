@@ -16,7 +16,7 @@ public class MyApp extends BaseApplication {
     @Override
     protected void init() {
         // 1 step
-        HudManager.getInstance().init(getApplicationContext(), HudDeviceUseUtil.getT850AndH5000List());
+        HudManager.getInstance().init(getApplicationContext(), HudDeviceUseUtil.getAllList());
 //        setAutoSize();
     }
 
