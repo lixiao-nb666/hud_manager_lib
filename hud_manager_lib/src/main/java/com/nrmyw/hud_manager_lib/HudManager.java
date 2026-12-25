@@ -1,6 +1,7 @@
 package com.nrmyw.hud_manager_lib;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.newbee.ble_lib.NewBeeBleManager;
 
@@ -191,6 +192,7 @@ public class HudManager {
     }
 
     public HudEventImp getHudEvent(){
+        Log.i("checkName>>>>>","checkName>>>>>0");
         HudNameCheckUtil.getInstance().checkName();
         return HudEventManager.getInstance().getHudEvent();
     }
