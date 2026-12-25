@@ -3,6 +3,7 @@ package com.nrmyw.hud_manager_lib.util;
 import android.text.TextUtils;
 import android.util.Log;
 
+import com.newbee.ble_lib.NewBeeBleManager;
 import com.nrmyw.ble_event_lib.bean.BleDeviceBean;
 import com.nrmyw.hud_manager_lib.HudManager;
 
@@ -72,8 +73,21 @@ public class HudNameCheckUtil {
             return;
         }
         Log.i(tag,"checkName>>>>>5:"+nowUseName);
+        BleDeviceBean bleDeviceBean=HudManager.getInstance().getBleDevice();
+        bleDeviceBean.setBleName(nowUseName);
+        NewBeeBleManager.getInstance().setShareBleDevice(bleDeviceBean);
         HudManager.getInstance().getHudEvent().setBleName(nowUseName);
+    }
 
+    public void resetName(String resetName){
+        if(TextUtils.isEmpty(resetName)){
+            return;
+        }
+        Log.i(tag,"checkName>>>>>6:"+resetName);
+        BleDeviceBean bleDeviceBean=HudManager.getInstance().getBleDevice();
+        bleDeviceBean.setBleName(resetName);
+        NewBeeBleManager.getInstance().setShareBleDevice(bleDeviceBean);
+        HudManager.getInstance().getHudEvent().setBleName(resetName);
     }
 
 }
