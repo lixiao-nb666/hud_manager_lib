@@ -239,5 +239,13 @@ public class HudManager {
         this.canBackgroundDoRetrun=canBackgroundDoRetrun;
     }
 
+    public void setCheckAndResetDefHudName(boolean needCheckAndResetDefHudName){
+        HudNameCheckUtil.getInstance().setCheckAndResetHudDefName(needCheckAndResetDefHudName);
+    }
+
+    public boolean getCheckAndResetDefHudName(){
+        return HudNameCheckUtil.getInstance().getCheckAndResetHudDefName();
+    }
+
 
 }

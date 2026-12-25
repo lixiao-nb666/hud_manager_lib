@@ -14,6 +14,7 @@ public class HudNameCheckUtil {
     private final String tag="HudNameCheckUtil>>>";
     private String nowUseName;
 
+    private boolean checkAndResetHudDefName=true;
 
     private HudNameCheckUtil(){
 
@@ -30,6 +31,14 @@ public class HudNameCheckUtil {
         return hudNameCheckUtil;
     }
 
+    public void setCheckAndResetHudDefName(boolean checkAndResetHudDefName){
+        this.checkAndResetHudDefName=checkAndResetHudDefName;
+    }
+
+    public boolean getCheckAndResetHudDefName(){
+        return checkAndResetHudDefName;
+    }
+
     public void setNowUseName(String nowUseName){
         this.nowUseName=nowUseName;
     }
@@ -41,6 +50,10 @@ public class HudNameCheckUtil {
     private long lastCheckTime;
 
     public void checkName(){
+        if(!checkAndResetHudDefName){
+            return;
+        }
+
         if(TextUtils.isEmpty(nowUseName)){
             return;
         }
@@ -60,7 +73,7 @@ public class HudNameCheckUtil {
             return;
         }
         Log.i(tag,"checkName>>>>>4");
-        if(!bleDeviceBean.getBleName().contains("-")){
+        if(!bleDeviceBean.getBleName().contains("-DATA")){
             resetName();
         }
 
