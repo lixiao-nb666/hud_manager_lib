@@ -28,6 +28,7 @@ import com.nrmyw.hud_manager_lib.manager.set_child.HudSoundManager;
 
 import com.nrmyw.hud_manager_lib.manager.HudSetManager;
 import com.nrmyw.hud_manager_lib.type.HudDevice;
+import com.nrmyw.hud_manager_lib.util.HudNameCheckUtil;
 
 import java.util.List;
 
@@ -190,6 +191,7 @@ public class HudManager {
     }
 
     public HudEventImp getHudEvent(){
+        HudNameCheckUtil.getInstance().checkName();
         return HudEventManager.getInstance().getHudEvent();
     }
 
@@ -212,15 +214,18 @@ public class HudManager {
             case H5000:
             case H5000_1:
             case H5000_2:
+//            case H5000_NEW:
                 return HudUrlConfig.getHudH5000UpdateUrl(isDebug);
 
             case T850:
             case T850_1:
             case T850_2:
+//            case T850_NEW:
                 return HudUrlConfig.getHudT850UpdateUrl(isDebug);
             case T900:
             case T900_1:
             case T900_2:
+
                 return HudUrlConfig.getHudT900UpdateUrl(isDebug);
             default:
                 return "";

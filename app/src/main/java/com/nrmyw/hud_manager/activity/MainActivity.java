@@ -7,6 +7,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
@@ -26,6 +27,7 @@ import com.newbee.erweima_lib.zxing.app.CaptureActivity;
 import com.newbee.erweima_lib.zxing.decoding.Intents;
 import com.newbee.erweima_lib.zxing.util.ScanUtil;
 import com.newbee.erweima_lib.zxing.util.ZXingUtils;
+import com.nrmyw.ble_event_lib.bean.BleDeviceBean;
 import com.nrmyw.ble_event_lib.statu.BleStatu;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventObserver;
 import com.nrmyw.ble_event_lib.statu.BleStatuEventSubscriptionSubject;
@@ -57,16 +59,28 @@ public class MainActivity extends BaseCompatActivity {
             bleStatuTV.setText(getResources().getText(bleStatu.getStrId()));
             switch (bleStatu){
                 case CONNECTING:
-                    HudDevice hudDevice = HudManager.getInstance().getHudDevice();
-                    if(null!=hudDevice){
-                        bleNameTV.setText(hudDevice.name()+"-");
-                    }
+//                    HudDevice hudDevice = HudManager.getInstance().getHudDevice();
+//                    if(null!=hudDevice){
+//                        bleNameTV.setText(hudDevice.name()+"-");
+//                    }
                     break;
                 case CONNECTED:
+                    BleDeviceBean bleDeviceBean=NewBeeBleManager.getInstance().getNowUseBleDevice();
+                    if(null!=bleDeviceBean){
+                        String bleName=bleDeviceBean.getBleName()+"("+bleDeviceBean.getDeviceName()+")";
+                        if(TextUtils.isEmpty(bleName)){
+                            bleName=HudManager.getInstance().getHudDevice().name();
+                        }
+                        bleNameTV.setText(bleName);
+                        bleConnectTV.setText(getString(R.string.test_connected));
+                    }
+
+
                     bleConnectTV.setText(getResources().getText(R.string.ble_connected));
                     setViewByBleConnectStatu(NewBeeBleManager.getInstance().isConnect());
                     break;
                 case DISCONNECTED:
+                    bleNameTV.setText("");
                     bleConnectTV.setText(getResources().getText(R.string.ble_disconnect));
                     setViewByBleConnectStatu(NewBeeBleManager.getInstance().isConnect());
                     break;
@@ -82,8 +96,12 @@ public class MainActivity extends BaseCompatActivity {
     };
     private LinearLayout bg1,bg2;
     private TextView bleNameTV,bleConnectTV,bleStatuTV;
+    private boolean canshowInitT850;
+    private boolean canshowInitH5000=true;
+
+
 //    ,disconnectedBT
-    private Button initBT,searchBT,bleSetBT,sendTestBT,startGaoDeBT,toFactoryBT,nit50_1BT,nit50_2BT,nit180_1BT,nit180_2BT;
+    private Button initBT,searchBT,bleSetBT,sendTestBT,startGaoDeBT,toFactoryBT,nit50_1BT,nit50_2BT,nit180_1BT,nit180_2BT,initT850BT,initH5000BT;
     private View.OnClickListener onClickListener=new View.OnClickListener() {
         @Override
         public void onClick(View v) {
@@ -110,8 +128,6 @@ public class MainActivity extends BaseCompatActivity {
                     break;
                 case R.id.bt_v_nit50_1:
                     HudManager.getInstance().getHudEvent().sendBrightnessHand(10);
-
-
                     HudBrightnessUtil.setMinimumIsElectricity();
                     break;
                 case R.id.bt_v_nit50_2:
@@ -125,6 +141,12 @@ public class MainActivity extends BaseCompatActivity {
                 case R.id.bt_v_nit180_2:
                     HudManager.getInstance().getHudEvent().sendBrightnessHand(10);
                     HudBrightnessUtil.setNowIsSoftware();
+                    break;
+                case R.id.bt_init_t850:
+                    HudManager.getInstance().getHudEvent().setBleName("HUD-T850-DATA");
+                    break;
+                case R.id.bt_init_h5000:
+                    HudManager.getInstance().getHudEvent().setBleName("HUD-H5000-DATA");
                     break;
 
             }
@@ -156,8 +178,16 @@ public class MainActivity extends BaseCompatActivity {
         nit50_2BT=findViewById(R.id.bt_v_nit50_2);
         nit180_1BT=findViewById(R.id.bt_v_nit180_1);
         nit180_2BT=findViewById(R.id.bt_v_nit180_2);
-
-
+        initT850BT=findViewById(R.id.bt_init_t850);
+        initH5000BT=findViewById(R.id.bt_init_h5000);
+        if(!canshowInitT850){
+            initT850BT.setVisibility(View.GONE);
+        }
+        if(!canshowInitH5000){
+            initH5000BT.setVisibility(View.GONE);
+        }
+        initT850BT.setOnClickListener(onClickListener);
+        initH5000BT.setOnClickListener(onClickListener);
         initBT.setOnClickListener(onClickListener);
         searchBT.setOnClickListener(onClickListener);
         bleSetBT.setOnClickListener(onClickListener);

@@ -66,7 +66,7 @@
 
     <LinearLayout
         android:id="@+id/ll_bg_2"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical">
@@ -89,6 +89,29 @@
             android:layout_height="wrap_content"
             android:text="@string/main_start_navigation"/>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal">
+
+
+
+
+            <Button
+                android:id="@+id/bt_init_t850"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INIT T850" />
+
+
+            <Button
+                android:id="@+id/bt_init_h5000"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INIT H5000" />
+        </LinearLayout>
+
     </LinearLayout>
 
 
@@ -100,10 +123,14 @@
         android:text="@string/test_enter_factory_test_mold"/>
 
 
+
+
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
+        android:visibility="gone"
         android:orientation="horizontal">
 
 
@@ -128,6 +155,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
+        android:visibility="gone"
         android:orientation="horizontal">
 
 
