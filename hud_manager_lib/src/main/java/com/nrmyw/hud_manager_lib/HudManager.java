@@ -216,18 +216,21 @@ public class HudManager {
             case H5000:
             case H5000_1:
             case H5000_2:
-//            case H5000_NEW:
+            case H5000_NEW:
+            case H5000_TEST:
                 return HudUrlConfig.getHudH5000UpdateUrl(isDebug);
 
             case T850:
             case T850_1:
             case T850_2:
+            case T850_NEW:
+            case T850_TEST:
 //            case T850_NEW:
                 return HudUrlConfig.getHudT850UpdateUrl(isDebug);
             case T900:
             case T900_1:
             case T900_2:
-
+            case T900_TEST:
                 return HudUrlConfig.getHudT900UpdateUrl(isDebug);
             default:
                 return "";

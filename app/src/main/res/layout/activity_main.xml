@@ -5,6 +5,11 @@
               android:background="@color/white"
                 android:gravity="center"
               android:orientation="vertical">
+    
+
+    
+    
+    
 
 
     <LinearLayout
