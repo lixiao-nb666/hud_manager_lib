@@ -277,8 +277,6 @@ public class HudFactoryTestActivity extends BaseCompatActivity {
                             if(TextUtils.isEmpty(deviceNameStr)||bleName.contains(deviceNameStr)){
                                 deviceIsOk=true;
                             }
-
-
                             if(TextUtils.isEmpty(bleName)){
                                 bleName=HudManager.getInstance().getHudDevice().name();
                             }

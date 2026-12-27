@@ -16,9 +16,7 @@ public class HudUrlConfig {
     }
 
     public static String getHudT900UpdateUrl(boolean isDebug){
-
         if(TextUtils.isEmpty(HudNameCheckUtil.getInstance().getNowUseName())){
-
             if(isDebug){
                 return "https://hud-map.oss-cn-hongkong.aliyuncs.com/update/hud_850_gui_3_debug";
             }else {

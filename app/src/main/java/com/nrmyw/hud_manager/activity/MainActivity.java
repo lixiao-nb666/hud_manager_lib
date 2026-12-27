@@ -67,7 +67,7 @@ public class MainActivity extends BaseCompatActivity {
                 case CONNECTED:
                     BleDeviceBean bleDeviceBean=NewBeeBleManager.getInstance().getNowUseBleDevice();
                     if(null!=bleDeviceBean){
-                        String bleName=bleDeviceBean.getBleName()+"("+bleDeviceBean.getDeviceName()+")";
+                        String bleName=bleDeviceBean.getBleName()+"("+bleDeviceBean.getDeviceName()+")"+bleDeviceBean.getPairFuntionType();
                         if(TextUtils.isEmpty(bleName)){
                             bleName=HudManager.getInstance().getHudDevice().name();
                         }
@@ -78,6 +78,18 @@ public class MainActivity extends BaseCompatActivity {
 
                     bleConnectTV.setText(getResources().getText(R.string.ble_connected));
                     setViewByBleConnectStatu(NewBeeBleManager.getInstance().isConnect());
+                    HudDevice hudDevice=HudDevice.getBleDeviceType(bleDeviceBean);
+                    if(hudDevice==HudDevice.T850){
+                        initT850BT.setVisibility(View.VISIBLE);
+                        initH5000BT.setVisibility(View.GONE);
+                    }else if(hudDevice==HudDevice.H5000){
+                        initT850BT.setVisibility(View.GONE);
+                        initH5000BT.setVisibility(View.VISIBLE);
+                    }else {
+                        initT850BT.setVisibility(View.GONE);
+                        initH5000BT.setVisibility(View.GONE);
+                    }
+
                     break;
                 case DISCONNECTED:
                     bleNameTV.setText("");
@@ -96,8 +108,8 @@ public class MainActivity extends BaseCompatActivity {
     };
     private LinearLayout bg1,bg2;
     private TextView bleNameTV,bleConnectTV,bleStatuTV;
-    private boolean canshowInitT850;
-    private boolean canshowInitH5000=true;
+//    private boolean canshowInitT850;
+//    private boolean canshowInitH5000=true;
 
 
 //    ,disconnectedBT
@@ -154,6 +166,7 @@ public class MainActivity extends BaseCompatActivity {
     };
 
 
+    private boolean isFixMold=true;
 
 
     @Override
@@ -180,12 +193,8 @@ public class MainActivity extends BaseCompatActivity {
         nit180_2BT=findViewById(R.id.bt_v_nit180_2);
         initT850BT=findViewById(R.id.bt_init_t850);
         initH5000BT=findViewById(R.id.bt_init_h5000);
-        if(!canshowInitT850){
-            initT850BT.setVisibility(View.GONE);
-        }
-        if(!canshowInitH5000){
-            initH5000BT.setVisibility(View.GONE);
-        }
+        initH5000BT.setVisibility(View.GONE);
+        initT850BT.setVisibility(View.GONE);
         initT850BT.setOnClickListener(onClickListener);
         initH5000BT.setOnClickListener(onClickListener);
         initBT.setOnClickListener(onClickListener);
@@ -198,7 +207,19 @@ public class MainActivity extends BaseCompatActivity {
         nit50_2BT.setOnClickListener(onClickListener);
         nit180_1BT.setOnClickListener(onClickListener);
         nit180_2BT.setOnClickListener(onClickListener);
-
+        if(isFixMold){
+            startGaoDeBT.setVisibility(View.GONE);
+            bleSetBT.setVisibility(View.GONE);
+            sendTestBT.setVisibility(View.GONE);
+            toFactoryBT.setVisibility(View.GONE);
+            sendTestBT.setVisibility(View.GONE);
+        }else {
+            startGaoDeBT.setVisibility(View.VISIBLE);
+            bleSetBT.setVisibility(View.VISIBLE);
+            sendTestBT.setVisibility(View.VISIBLE);
+            toFactoryBT.setVisibility(View.VISIBLE);
+            sendTestBT.setVisibility(View.VISIBLE);
+        }
 
     }
 

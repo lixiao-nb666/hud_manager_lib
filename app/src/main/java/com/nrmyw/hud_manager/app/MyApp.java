@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.util.Log;
 
 import com.newbee.bulid_lib.mybase.appliction.BaseApplication;
+import com.nrmyw.hud_manager.util.TestUtil;
 import com.nrmyw.hud_manager_lib.HudManager;
 import com.nrmyw.hud_manager_lib.type.HudDevice;
 import com.nrmyw.hud_manager_lib.util.HudDeviceUseUtil;
@@ -16,7 +17,7 @@ public class MyApp extends BaseApplication {
     @Override
     protected void init() {
         // 1 step
-        HudManager.getInstance().init(getApplicationContext(), HudDeviceUseUtil.getH5000List());
+        HudManager.getInstance().init(getApplicationContext(), TestDeviceUtil.getT900List());
 //        setAutoSize();
     }
 

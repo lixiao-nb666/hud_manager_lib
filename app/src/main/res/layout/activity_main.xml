@@ -87,6 +87,7 @@
             android:id="@+id/bt_to_gaode_t"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+
             android:text="@string/main_start_navigation"/>
 
         <LinearLayout
